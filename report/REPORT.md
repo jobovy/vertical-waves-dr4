@@ -1,5 +1,8 @@
 # Vertical waves in the solar neighbourhood with Gaia DR4
 
+> **The primary version of this report is the PDF, [report.pdf](report.pdf)**, which has the figures and captions inline.
+> This Markdown version has the same content, with links to the figures.
+
 *A repeat and extension of Bennett & Bovy (2019, MNRAS 482, 1417; "BB19") one day after Gaia DR4.
 Status: internal report, not a paper draft. Everything below was produced by the code in this repository
 (`scripts/`, `vwaves/`); numbers are in `results/`.*
