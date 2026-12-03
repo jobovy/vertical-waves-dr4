@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# figures written as side products of scripts/paper_velocity.py
+results/zsun18.4/*.png
