@@ -1,8 +1,12 @@
 MS = ms
+PDF = vertical-wave-solar-neighborhood-gaia-dr4.pdf
 LATEX ?= pdflatex -interaction=nonstopmode -halt-on-error
 BIBTEX ?= bibtex
 
-all: $(MS).pdf
+all: $(PDF)
+
+$(PDF): $(MS).pdf
+	cp $(MS).pdf $(PDF)
 
 $(MS).pdf: $(MS).tex body.tex backmatter.tex refs.bib $(wildcard figures/*.pdf)
 	$(LATEX) $(MS).tex

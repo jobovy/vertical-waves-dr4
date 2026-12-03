@@ -4,9 +4,9 @@ Vertical waves in the solar neighbourhood with Gaia DR4: a repeat and extension 
 [Bennett & Bovy (2019, MNRAS 482, 1417; arXiv:1809.03507)](https://arxiv.org/abs/1809.03507)
 ([Gaia DR2 code](https://github.com/morganb-phys/VWaves-GaiaDR2)).
 
-## 📄 Paper: [paper/ms.pdf](paper/ms.pdf)
+## 📄 Paper (PDF): [The vertical wave in the solar neighborhood with Gaia DR4](paper/vertical-wave-solar-neighborhood-gaia-dr4.pdf)
 
-**[The vertical wave in the solar neighborhood with Gaia DR4](paper/ms.pdf)** (draft, AASTeX).
+Draft (AASTeX), PDF at [paper/vertical-wave-solar-neighborhood-gaia-dr4.pdf](paper/vertical-wave-solar-neighborhood-gaia-dr4.pdf).
 This paper repeats the Bennett & Bovy (2019) analysis with Gaia DR4 and ground-based radial
 velocities. It does not cover the extensions in the report below. Source: `paper/ms.tex`,
 `paper/body.tex`, `paper/backmatter.tex`. Build with `cd paper && make`. Regenerate the
