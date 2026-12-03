@@ -1,0 +1,849 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,margin=0.5cm,singlelinecheck=false]{caption}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newcommand{\zsun}{z_\odot}
+\newcommand{\plx}{\varpi}
+\newcommand{\sigplx}{\sigma_\varpi}
+\newcommand{\kms}{\,\mathrm{km\,s^{-1}}}
+\newcommand{\kpc}{\,\mathrm{kpc}}
+\newcommand{\pc}{\,\mathrm{pc}}
+\newcommand{\bprp}{G_\mathrm{BP}-G_\mathrm{RP}}
+\newcommand{\grvs}{G_\mathrm{RVS}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fig}[1]{Figure~\ref{fig:#1}}
+\newcommand{\figdir}{figs}
+
+\title{\textbf{Vertical waves in the solar neighbourhood with Gaia DR4}\\[4pt]
+\large A repeat and extension of \citet{BB19} one day after Gaia DR4}
+\author{Internal report (not a paper draft)\\[2pt]
+\small Code and numbers: \url{https://github.com/jobovy/vertical-waves-dr4} (\code{scripts/}, \code{vwaves/}, \code{results/})}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We repeat the Gaia DR2 analysis of \citet[hereafter BB19]{BB19} with Gaia DR4 and current spectroscopic
+radial velocities. We pay particular attention to the DR4 selection function and to systematic
+uncertainties, and we extend the analysis in directions that DR4 makes possible.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{The DR2 vertical wave is confirmed in DR4 in density and in velocity}, with the same amplitude and phase.
+  \item \textbf{The solar offset from the mid-plane is lower:} $\zsun = 18.4\pm0.4\,(\mathrm{stat})\pm0.6\,(\mathrm{sys})\pc$,
+        compared with $20.8\pm0.3\pc$ in BB19.
+  \item \textbf{The wave's structure beyond the solar cylinder is now accessible:}
+  \begin{itemize}
+    \item the density wave changes strongly with Galactocentric radius but hardly with azimuth;
+    \item the phase spiral is mapped from $R\approx7$ to $10.5\kpc$;
+    \item the mean vertical velocity is mapped as a function of $(R,\phi,z)$.
+  \end{itemize}
+\end{itemize}
+\end{abstract}
+
+\section*{Summary}
+\addcontentsline{toc}{section}{Summary}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\textwidth]{\figdir/summary.png}
+\caption[]{\textbf{Overview of the solar-cylinder results} ($R<250\pc$ in projection).
+\emph{Top:} north--south number-count asymmetry $A(z)=[n(z)-n(-z)]/[n(z)+n(-z)]$.
+\begin{itemize}[leftmargin=*]
+  \item Grey squares: Gaia DR2 \citep{BB19}.
+  \item Blue: Gaia DR4 data with the BB19 selection ($G<17$, $\plx/\sigplx>5$).
+  \item Red: DR4 baseline (\S\ref{sec:counts}).
+\end{itemize}
+\emph{Middle:} median $v_z$ versus $|z|$, separately for the north ($z>0$, red upward triangles) and the
+south ($z<0$, blue downward triangles), using the DR4 RVs. Grey symbols are DR2.
+\emph{Bottom:} the even (bending, green) and odd (breathing, purple) parts of $v_z$, with
+bootstrap uncertainties shown as bands.
+Dotted vertical lines at $|z|=0.3$, $0.55$ and $0.85\kpc$ mark approximately the zero crossings of $A(z)$ and the breathing maximum.}
+\label{fig:summary}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \textbf{The DR2 vertical wave holds up in Gaia DR4.} We measure the number-count asymmetry $A(z)$ in the
+$250\pc$ solar cylinder with the BB19 method on DR4 data. It matches the DR2 measurement point for point
+(Figs.~\ref{fig:summary} and~\ref{fig:asym}):
+  \begin{itemize}
+  \item $A>0$ (more stars in the north) at $|z|\approx0.1$--$0.27\kpc$, peaking at $+0.035$--$0.045$;
+  \item a deep minimum $A\approx-0.09$ at $|z|\approx0.42$--$0.46\kpc$;
+  \item a maximum $A\approx+0.06$--$0.07$ at $|z|\approx0.63$--$0.69\kpc$;
+  \item smaller oscillations beyond, with $A\approx-0.06$ at $1.4$--$1.7\kpc$ in the deeper $G<17$ sample.
+  \end{itemize}
+DR4 and DR2 never differ by more than $\approx0.02$ in $A$.
+\item \textbf{Solar offset from the mid-plane.} The BB19 procedure on DR4 data gives $\zsun=18.4\pm0.4\pc$:
+two-component sech$^2$ fits that include the asymmetry, median over 16 colour bins, bootstrap error.
+  \begin{itemize}
+  \item Applying the identical DR2 selection to DR4 data gives $19.1\pm0.8\pc$. BB19 found $20.8\pm0.3\pc$.
+  \item Individual colour bins scatter by $\pm1.5$--$2\pc$, more than their statistical errors.
+  \item Sixteen systematic variants move the result between $17.4$ and $19.8\pc$ (rms $0.55\pc$; \S\ref{sec:variants}).
+  \end{itemize}
+\textbf{DR4 gives $\zsun=18.4\pm0.4\,(\mathrm{stat})\pm0.6\,(\mathrm{sys})\pc$, about $2.4\pc$ ($\approx3\sigma$) below the BB19 value.}
+\item \textbf{Mean vertical velocity in the solar cylinder.} The 2.3 million DR4 RV stars within $250\pc$ reproduce
+the DR2 $\langle v_z\rangle(z)$ with errors $\approx1.6\times$ smaller.
+  \begin{itemize}
+  \item The bending velocity falls from $-0.3\kms$ near the plane to $-1.7\kms$ at $|z|\approx0.45$--$0.55\kpc$,
+        where $A(z)$ is most negative.
+  \item The breathing velocity is $+0.1$--$0.2\kms$ for $|z|<0.6\kpc$ and rises to $+1.1$--$1.4\kms$ at $|z|\approx0.8$--$0.9\kpc$.
+  \item APOGEE DR17, GALAH DR4 and SDSS-V/MWM DR19 RVs give the same pattern independently.
+  \item The DR4 RVs agree with these surveys to $\lesssim0.2\kms$ for $8.5<\grvs<15$, but are $0.2$--$0.5\kms$ low for $\grvs<8.5$.
+  \end{itemize}
+\item \textbf{New with DR4.}
+  \begin{itemize}
+  \item The phase spiral is seen at high signal-to-noise in $\langle v_\phi\rangle$ residuals from $R\approx7$ to $10.5\kpc$
+        and over $\pm10^\circ$ in azimuth. It is tightly wound inside the solar circle and more open and stronger outside it.
+  \item The near-plane bending velocity rises steeply outside $R\approx9.7\kpc$ (the warp).
+        It also has an azimuthal gradient of $\approx+0.06\kms\,\mathrm{deg}^{-1}$.
+  \item In $250\pc$ cylinders centred up to $0.75\kpc$ from the Sun, the density asymmetry varies
+        \emph{strongly with Galactocentric radius but hardly with azimuth}:
+        $A(0.63\kpc)$ goes from $-0.03$ ($0.75\kpc$ inwards) to $+0.17$ ($0.75\kpc$ outwards).
+  \end{itemize}
+\item \textbf{Selection issues specific to DR4} (\S\ref{sec:selection}).
+  \begin{itemize}
+  \item About 7--9\% of $G<14$ sources have no parallax, a known DR4 issue for $\sim$3M non-single stars.
+        The fraction differs by $\approx1\%$ between north and south, so we correct the counts with completeness weights.
+  \item The DR4 parallax bias is corrected per source.
+  \item At high latitude the catalogue is complete to $G\approx19$. The baseline uses $7<G<18.5$ and $\plx/\sigplx>10$,
+        with completeness limits in $z$ computed per colour bin.
+  \end{itemize}
+\end{enumerate}
+
+\clearpage
+\section{Data}
+\label{sec:data}
+
+\FloatBarrier
+\subsection{Gaia DR4 (released 2026 December 2)}
+The archive TAP services were unusable on 2026 December 3: ESA returned HTTP 429, and the ARI, AIP and CDS mirrors
+failed or were in maintenance. All Gaia data therefore come from the ESA bulk-download CDN
+(\code{cdn.gea.esac.esa.int/Gaia/gdr4/}).
+\begin{itemize}[leftmargin=*]
+\item \code{GaiaSourceWithRv}: all 1788 files (29\,GB), MD5-verified, containing 84{,}325{,}724 sources with a DR4 RV.
+  \begin{itemize}
+  \item The compact RV sample keeps the 73.7M with $\plx/\sigplx>3$.
+  \item The kinematic analyses use the \textbf{63.7M stars with $\plx/\sigplx>5$, RUWE $<1.4$ and not flagged
+        \code{rv_assumed_sb2}}.
+  \end{itemize}
+\item \code{GaiaSource} (586\,GB in 2813 files): rather than downloading it, we read 14 columns of every file with HTTP
+range requests ($\sim$100\,GB transferred, 31\,min).
+  \begin{itemize}
+  \item All 2{,}000{,}033{,}276 rows were processed, exactly the documented size of the catalogue.
+  \item We keep 184{,}456{,}044 sources with $\plx/\sigplx>3$ and either $\plx>0.667$\,mas, or $\plx>0.4$\,mas with
+        $\cos b/\plx<0.35\kpc$.
+  \item We also histogram $G$ per HEALPix level-5 pixel for \emph{all} sources, and separately for those with a parallax,
+        with $\bprp$ and with an RV. These histograms are used for completeness.
+  \end{itemize}
+\item The total Galactic extinction (TGE) map (\code{total_galactic_extinction_map_opt}, HEALPix level 9) is used for the
+extinction correction (\S\ref{sec:ext}).
+\end{itemize}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{DR4 facts used in this report, taken from the DR4 documentation.}
+\begin{tabular}{lp{0.68\textwidth}}
+\toprule
+Quantity & DR4 \\
+\midrule
+Reference epoch & J2017.5 (DR3: J2016.0)\\
+Astrometric solutions & no 5-parameter solutions; \code{astrometric_params = 95} is the standard 6p solution\\
+Parallax correction & $\plx=$ \code{parallax} $-$ \code{tentative_parallax_bias} (quasar median $-46\,\mu$as)\\
+Photometric quality & no \code{phot_bp_rp_excess_factor}\\
+RVs & published for $\grvs\le16$; for $\grvs>14$ only template $T_\mathrm{eff}=3700$--$6500$\,K\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Ground-based spectroscopic RVs}
+Stars are matched to the DR4 RV sample by \code{source_id}, using the surveys' Gaia DR3 identifiers. DR3 and DR4
+identifiers are identical for the vast majority of these bright stars. For the matched stars, the spectroscopic RV
+replaces the Gaia RV in $v_z$ (Table~\ref{tab:spec}).
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Spectroscopic samples. The last column counts stars within $500\pc$ of the Sun in projection onto the plane.}
+\label{tab:spec}
+\begin{tabular}{p{0.25\textwidth}p{0.3\textwidth}rrr}
+\toprule
+Survey & Quality cuts & Stars & Matched & $<500\pc$\\
+\midrule
+APOGEE DR17 \citep{APOGEE17} & no duplicates, VSCATTER $<1$, S/N $>50$ & 538{,}878 & 380{,}900 & 129{,}328\\
+GALAH DR4 \citep{GALAH4} & \code{flag_sp}$=0$, S/N(ccd3) $>30$, $e_\mathrm{rv}<1$ & 631{,}746 & 482{,}336 & 140{,}414\\
+SDSS-V MWM DR19 (APOGEE) \citep{SDSS19} & S/N $>50$, std $v_\mathrm{rad}<1$, $e_{v}<0.5$ & 812{,}739 & 587{,}591 & 190{,}513\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Conventions}
+\begin{itemize}[leftmargin=*]
+\item Distance to the Galactic centre: $R_0=8.275\kpc$.
+\item Solar motion: $(U,V,W)_\odot=(11.1,12.24,7.25)\kms$, with $W_\odot=7.25\kms$ as in BB19; $v_{T,\odot}=251.5\kms$.
+\item Distances are $1/\plx$, using the corrected parallax.
+\item Heights are $z=Z+\zsun$. For the kinematics we use $\zsun=20.8\pc$; changing it to $18.4\pc$ is negligible compared with the 25--50\,pc bins.
+\item $\phi$ is measured from the Sun--Galactic-centre line, positive in the direction of rotation.
+\end{itemize}
+
+\section{Selection function and uncertainties}
+\label{sec:selection}
+
+\FloatBarrier
+\subsection{\texorpdfstring{Magnitude completeness of \code{gaia_source}}{Magnitude completeness of gaia_source}}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{\figdir/completeness_G.png}
+\caption[]{\textbf{Magnitude completeness of Gaia DR4 at high latitude.}
+\emph{Left:} $dN/dG$ of all 2.0 billion \code{gaia_source} entries at $|b|>30^\circ$, $50^\circ$ and $70^\circ$.
+Dotted lines are power-law fits over $15<G<18.5$.
+\begin{itemize}[leftmargin=*]
+  \item Counts rise smoothly to $G\approx19$, where a small kink appears in every latitude cut.
+  \item The turnover (50\% of the power-law extrapolation) is at $G\approx21.1$.
+\end{itemize}
+\emph{Right:} fractions of sources with a parallax (solid), a $\bprp$ colour (dashed) and an RV (dotted).
+\begin{itemize}[leftmargin=*]
+  \item Only $\approx91$--$94\%$ of sources at $G<14$ have a parallax: these are the non-single-star sources whose astrometry is null in \code{gaia_source}.
+  \item The RV fraction drops at $G\approx15$--$16.5$.
+\end{itemize}}
+\label{fig:complG}
+\end{figure}
+
+The left panel of \fig{complG} shows the star counts versus $G$ at high latitude:
+\begin{itemize}[leftmargin=*]
+\item counts rise smoothly to $G\approx19$;
+\item a small kink at $G\approx19$ appears in every latitude cut. Its origin is unknown; it may be a processing or filtering boundary;
+\item the faint turnover is at $G\approx21.1$.
+\end{itemize}
+
+The number-count analysis needs more than ``being in the catalogue''. Each star must have a parallax, a colour and
+$\plx/\sigplx$ above a threshold. Table~\ref{tab:fractions} gives the relevant fractions.
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Fraction of \code{gaia_source} entries with a parallax and with a colour, at $|b|>30^\circ$.}
+\label{tab:fractions}
+\begin{tabular}{lcccccccc}
+\toprule
+$G$ & 6.5--9 & 9--12 & 12--14 & 14--16 & 16--17 & 17--18 & 19 & 20\\
+\midrule
+with parallax ($b>30^\circ$) & 0.909 & 0.929 & 0.937 & 0.963 & 0.988 & 0.997 & 0.998 & 0.98\\
+with parallax ($b<-30^\circ$) & 0.910 & 0.934 & 0.948 & 0.973 & 0.993 & 0.998 & & \\
+with $\bprp$ & $\ge0.998$ & 0.996 & 0.995 & 0.993 & 0.989 & 0.98 & 0.96 & 0.86\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The 7--9\% of bright sources without a parallax is new in DR4 and matters for this analysis.}
+\begin{itemize}[leftmargin=*]
+\item The number matches the DR4 known issue: about 3M non-single-star (NSS) sources have null astrometry in
+\code{gaia_source}, and their astrometry must be taken from the NSS tables.
+\item Because these are binaries, the incompleteness depends on distance at fixed colour.
+\item It also differs by $\approx1\%$ between the north and the south.
+\end{itemize}
+This incompleteness therefore feeds into the sech$^2$ profile shape and, at the 1\% level, into $A(z)$.
+In the baseline we weight every star by $1/f_\plx(G,\,\mathrm{HEALPix\ level\ 2})$, where $f_\plx$ is the fraction with a parallax.
+This assumes that the missing stars follow the colour--magnitude distribution of the rest, which is only approximately
+true because binaries are over-luminous. The effect is quantified in \S\ref{sec:variants}.
+The proper fix is to restore the NSS parallaxes (\S\ref{sec:next}).
+
+\FloatBarrier
+\subsection{Parallax precision and distance completeness}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{\figdir/completeness_plx_rv.png}
+\caption[]{\textbf{Parallax precision and RV completeness.}
+\emph{Left:} the 50th, 90th, 95th and 99th percentiles of the DR4 parallax uncertainty $\sigplx$ as a function of $G$, at $|b|>30^\circ$.
+\begin{itemize}[leftmargin=*]
+  \item We use the 95th percentile to set the distance completeness of each colour--magnitude bin.
+  \item The 99th percentile is dominated by binaries and other poor astrometric fits.
+\end{itemize}
+\emph{Right:} the fraction of stars within $250\pc$ that have a DR4 RV, shown across the colour--magnitude diagram.
+It is close to 1 along the main sequence down to $M_G\approx8$--9 and drops for redder and fainter stars.}
+\label{fig:complplx}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Percentiles of $\sigplx$ (mas) at $|b|>30^\circ$ (\code{results/plx_err_percentiles.txt}).}
+\begin{tabular}{lccccccc}
+\toprule
+$G$ & 12 & 15 & 16 & 17 & 18 & 19 & 20\\
+\midrule
+median & 0.007 & 0.021 & 0.033 & 0.055 & 0.098 & 0.18 & 0.40\\
+95th percentile & 0.048 & 0.074 & 0.077 & 0.099 & 0.145 & 0.29 & 0.96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each colour--magnitude bin we require that the \emph{faintest} star passes $\plx/\sigplx>10$ at the
+95th-percentile $\sigplx$ for its apparent magnitude (\fig{complplx}), allowing a 0.15-mag extinction margin.
+\begin{itemize}[leftmargin=*]
+\item This requirement, together with the faint limit $G<18.5$, sets $z_\mathrm{max}$.
+\item Separately, $z_\mathrm{min}$ is where the \emph{brightest} star becomes fainter than $G=7$, exactly as in BB19.
+\item The resulting limits are $z_\mathrm{max}\approx1.1$--$1.25\kpc$ for the blue bins ($\bprp=0.7$--$1.0$) and $0.4$--$0.8\kpc$ for the red bins.
+\end{itemize}
+This is more conservative than BB19's $2.08\kpc$ cap. The DR2-style selection ($G<17$, $\plx/\sigplx>5$) applied to DR4 data reaches $2\kpc$ and is shown alongside.
+
+\FloatBarrier
+\subsection{RV sample selection}
+\begin{itemize}[leftmargin=*]
+\item DR4 RVs exist for $\grvs\le16$. At $\grvs>14$ they are restricted to $T_\mathrm{eff}\approx3700$--$6500$\,K.
+\item Within $250\pc$, the fraction of main-sequence stars with an RV is close to 1 down to $M_G\approx8$--9 (\fig{complplx}, right).
+\item The selection is photometric and spectral, not kinematic, so median velocities are unbiased.
+However, the population mix changes with $|z|$. We test for this with subsamples in $\grvs$ and in colour (\S\ref{sec:bendbreath}).
+\end{itemize}
+
+\FloatBarrier
+\subsection{Extinction}
+\label{sec:ext}
+BB19 ignored extinction. In the DR4 baseline we deredden with a plane-parallel dust layer:
+\begin{itemize}[leftmargin=*]
+\item the layer has scale height $h_d=120\pc$, with the Sun inside it;
+\item a star at height $Z$ receives a fraction $1-\exp(-|Z|/h_d)$ of the total column $A_0$ in its direction, taken from the DR4 TGE map;
+\item at low $|b|$ the column is capped at the slab value (1\,mag\,kpc$^{-1}$ local density);
+\item $A_G=0.86\,A_0$ and $E(\bprp)=0.44\,A_0$.
+\end{itemize}
+At $|b|>30^\circ$, $A_0\approx0.03$--$0.1$\,mag, so the correction is small. We vary $h_d$ (80 and $160\pc$) and also
+switch the correction off (\S\ref{sec:variants}).
+
+\FloatBarrier
+\subsection{Uncertainties}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Poisson errors near the plane} are similar to DR2's, because DR2 was already complete there.
+DR4 gains in completeness, depth and parallax bias.
+\item \textbf{Per-bin asymmetry errors} use $\sigma_A^2=4n_+n_-/(n_++n_-)^3$. The BB19 code used half this variance, so its
+per-bin errors were $\sqrt2$ too small. This does not affect the bootstrap errors on the combined $A(z)$.
+\item \textbf{Combined $A(z)$ and $\zsun$ errors} are bootstrap errors of the median over colour bins, as in BB19.
+Per-bin MCMC errors (\code{emcee}, flat priors) agree with Hessian errors, which are $\approx1\pc$ per bin.
+\item \textbf{Systematic errors} are assessed with the variants in \S\ref{sec:variants}.
+\end{itemize}
+
+\section{Number counts: repeating BB19}
+\label{sec:counts}
+
+\FloatBarrier
+\subsection{Colour--magnitude bins}
+We follow BB19:
+\begin{enumerate}[leftmargin=*]
+\item take stars within $250\pc$ with $\plx/\sigplx>10$ and BP/RP flux S/N $>20$;
+\item in each 0.1-mag bin of $\bprp$, fit a Gaussian to the main-sequence peak in $M_G$;
+\item keep stars within $\pm2\sigma$ of that peak (\fig{cmd}).
+\end{enumerate}
+The DR2 analysis used $\bprp=0.7$--$2.1$. In DR4 the bins extend to $2.3$; the bins at $2.3$--$2.6$ fail the completeness
+requirement ($z_\mathrm{max}<z_\mathrm{min}+0.3\kpc$).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.55\textwidth]{\figdir/cmd_bins.png}
+\caption[]{\textbf{Main-sequence colour bins.}
+\emph{Top:} dereddened colour--absolute-magnitude diagram of the 2{,}528{,}920 DR4 stars within $250\pc$
+with $\plx/\sigplx>10$. Cyan boxes show the $\pm2\sigma$ main-sequence selection in each 0.1-mag colour bin.
+The reddest boxes ($\bprp\ge2.3$) are drawn but fail the completeness requirement.
+\emph{Bottom:} the number of stars entering the vertical fit in each of the 16 colour bins used ($0.7\le\bprp<2.3$).
+Each bin holds about $10^5$--$2\times10^5$ stars.}
+\label{fig:cmd}
+\end{figure}
+
+\FloatBarrier
+\subsection{\texorpdfstring{Solar offset $\zsun$}{Solar offset}}
+We fit two-component sech$^2$ profiles,
+\[ n(Z)=n_0\left[\mathrm{sech}^2\!\left(\frac{Z+\zsun}{2H_1}\right)+f\,\mathrm{sech}^2\!\left(\frac{Z+\zsun}{2H_2}\right)\right], \]
+with a Poisson likelihood, in $z$ bins of 25, 20, 15 and $10\pc$ from blue to red (\fig{fits}; the residuals show the wave directly).
+Results are in Table~\ref{tab:zsun} and, per bin, in \fig{zsun}.
+\begin{itemize}[leftmargin=*]
+\item The bins at $\bprp=0.7$, $1.5$ and $2.2$ sit low, at 14--15\,pc for the pure sech$^2$ fits.
+\item Including the asymmetry in the fit brings the bins closer together.
+\item The remaining 1.5\,pc bin-to-bin scatter ($\chi^2/\nu\approx2$--3) shows that $\zsun$ depends on the density model at this level.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Solar offset $\zsun$ (pc): median over colour bins $\pm$ bootstrap error.}
+\label{tab:zsun}
+\begin{tabular}{p{0.5\textwidth}cccc}
+\toprule
+Sample & bins & sech$^2$ & incl.\ $A(z)$ & bin scatter\\
+\midrule
+Gaia DR2 (BB19) & 14 & --- & $20.8\pm0.3$ & ---\\
+DR4, BB19 selection ($7<G<17$, $\plx/\sigplx>5$, no extinction, no $\plx$ bias, $\le2.08\kpc$) & 13 & $18.3\pm0.9$ & $19.1\pm0.8$ & 1.8--2.2\\
+\textbf{DR4 baseline} ($7<G<18.5$, $\plx/\sigplx>10$, extinction, $\plx$ bias, $\plx$-completeness weights) & 16 & $18.3\pm0.3$ & $\mathbf{18.4\pm0.4}$ & 1.5--1.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{\figdir/counts_fits.png}
+\caption[]{\textbf{Vertical number counts and fits.} Shown are DR4 baseline counts in the $250\pc$ cylinder for each
+main-sequence colour bin, with $\bprp=0.7$--1.4 on the left and 1.5--2.2 on the right. Each bin is offset vertically by a
+factor of 10, bluest at the bottom.
+\begin{itemize}[leftmargin=*]
+  \item Black lines are the best-fit two-component sech$^2$ models.
+  \item Each bin covers only its own completeness range $[z_\mathrm{min},z_\mathrm{max}]$, so the red bins are shallower.
+  \item The bottom panels show the fractional residuals. The coherent, mirror-antisymmetric $\pm10\%$ pattern common to all colours is the vertical wave.
+\end{itemize}}
+\label{fig:fits}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.7\textwidth]{\figdir/zsun_vs_colour.png}
+\caption[]{\textbf{Solar offset in each colour bin.}
+\begin{itemize}[leftmargin=*]
+  \item Circles with error bars: pure two-component sech$^2$ fits.
+  \item Triangles (dashed): fits that include the asymmetry spline.
+  \item Blue: DR4 data with the BB19 selection. Orange: DR4 baseline.
+  \item The horizontal orange line is the baseline median; the grey band is the BB19 DR2 value, $20.8\pm0.3\pc$.
+\end{itemize}
+The scatter between bins exceeds the per-bin errors, and including the asymmetry reduces it.}
+\label{fig:zsun}
+\end{figure}
+
+\textbf{The $\approx2\pc$ difference from BB19 is not explained by DR4 data quality alone.}
+\begin{itemize}[leftmargin=*]
+\item With the BB19 selection, the DR4 data give $19.1\pm0.8\pc$. The remaining $\approx1\pc$ difference between DR2 and DR4 data at the same selection is within the errors.
+\item The lower value is close to the $17\pm2\pc$ recommended by \citet{KM17}.
+\end{itemize}
+
+\FloatBarrier
+\subsection{\texorpdfstring{Asymmetry $A(z)$}{Asymmetry A(z)}}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{\figdir/asymmetry_dr2_vs_dr4.png}
+\caption[]{\textbf{North--south number-count asymmetry in the $250\pc$ solar cylinder.}
+\begin{itemize}[leftmargin=*]
+  \item Grey squares: Gaia DR2 (BB19).
+  \item Blue: DR4 data with the DR2 selection, which reaches $|z|=2\kpc$.
+  \item Orange: DR4 baseline. Large symbols are the median over colour bins with bootstrap errors.
+  \item Small points: the individual DR4 colour bins, which agree with each other, as expected for a dynamical signal and not for a selection artefact.
+\end{itemize}}
+\label{fig:asym}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Combined $A(z)$ about the DR4 $\zsun$. Bootstrap errors are 0.003--0.008 at $|z|<0.8\kpc$.}
+\label{tab:asym}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccccccc}
+\toprule
+$|z|$ (kpc) & 0.06 & 0.14 & 0.22 & 0.30 & 0.38 & 0.42 & 0.46 & 0.54 & 0.63 & 0.69 & 0.75 & 0.87 & 1.00\\
+\midrule
+DR4 & 0.012 & 0.035 & 0.034 & $-0.004$ & $-0.078$ & $-0.091$ & $-0.089$ & $-0.033$ & 0.061 & 0.055 & 0.024 & 0.007 & 0.060\\
+DR2 & 0.024 & 0.043 & 0.036 & $-0.006$ & $-0.083$ & $-0.095$ & $-0.099$ & $-0.040$ & 0.045 & 0.048 & 0.029 & $-0.005$ & 0.024\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The DR4 baseline $A(z)$ is shown in \fig{asym} and Table~\ref{tab:asym}.
+\begin{itemize}[leftmargin=*]
+\item Its zero crossings are at $|z|\approx0.30$ and $0.57\kpc$, the same as in DR2.
+\item With the deeper BB19 selection, DR4 also confirms the negative $A\approx-0.06$ at $1.4$--$1.7\kpc$.
+\item Refitting each bin with $n(z)\to n_{\mathrm{sech}^2}(z)[1+\mathrm{sgn}(z)A(|z|)]$, where $A$ is a spline through the combined $A(z)$,
+gives $\zsun=18.4\pm0.4\pc$ for the baseline and $19.1\pm0.8\pc$ for the BB19 selection.
+\end{itemize}
+
+\FloatBarrier
+\subsection{Systematic variants}
+\label{sec:variants}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{\figdir/counts_variants.png}
+\caption[]{\textbf{Robustness of the number-count results}, changing one choice of the DR4 baseline at a time.
+\emph{Left:} $\zsun$ for each variant.
+\begin{itemize}[leftmargin=*]
+  \item Blue triangles: pure sech$^2$ fits.
+  \item Red circles with bootstrap errors: fits including the asymmetry (final values).
+  \item Grey band: BB19 DR2 value.
+  \item The 99th-percentile $\sigplx$ variant leaves no complete colour bin and is empty.
+\end{itemize}
+\emph{Right:} combined $A(z)$ for all variants, with the baseline in black. $A(z)$ barely changes.}
+\label{fig:variants}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Systematic variants (\code{results/counts_variants.json}). $\zsun$ in pc. The last two columns give the
+combined $A$ at $|z|=0.42$ and $0.63\kpc$.}
+\label{tab:variants}
+\begin{tabular}{lccccc}
+\toprule
+Variant & bins & $\zsun$ (sech$^2$) & $\zsun$ (incl.\ $A$) & $A(0.42)$ & $A(0.63)$\\
+\midrule
+baseline & 16 & $18.3\pm0.3$ & $18.4\pm0.4$ & $-0.091$ & 0.061\\
+$G<17.5$ & 14 & $18.2\pm0.7$ & $18.5\pm0.4$ & $-0.092$ & 0.067\\
+$G<19.5$ & 17 & $18.2\pm0.3$ & $18.3\pm0.4$ & $-0.091$ & 0.062\\
+no parallax-completeness weights & 16 & $18.7\pm0.5$ & $19.0\pm0.4$ & $-0.090$ & 0.062\\
+$G>6$ & 16 & $18.3\pm0.4$ & $18.5\pm0.4$ & $-0.087$ & 0.058\\
+$G>8$ & 16 & $18.4\pm0.3$ & $18.8\pm0.4$ & $-0.089$ & 0.056\\
+$\plx/\sigplx>5$ & 16 & $18.4\pm0.9$ & $18.3\pm0.6$ & $-0.090$ & 0.062\\
+$\plx/\sigplx>20$ & 15 & $18.8\pm1.2$ & $18.9\pm0.5$ & $-0.091$ & ---\\
+RUWE $<1.4$ & 16 & $20.0\pm0.5$ & $19.8\pm0.4$ & $-0.087$ & 0.057\\
+no extinction correction & 16 & $19.0\pm0.6$ & $18.8\pm0.7$ & $-0.087$ & 0.059\\
+dust $h_d=80\pc$ & 16 & $17.8\pm0.4$ & $17.4\pm0.4$ & $-0.091$ & 0.049\\
+dust $h_d=160\pc$ & 16 & $18.8\pm0.5$ & $18.3\pm0.4$ & $-0.089$ & 0.062\\
+no parallax-bias correction & 16 & $17.7\pm0.3$ & $18.2\pm0.4$ & $-0.093$ & 0.052\\
+$R_\mathrm{cyl}=150\pc$ & 17 & $17.2\pm0.5$ & $18.0\pm0.5$ & $-0.082$ & 0.049\\
+$R_\mathrm{cyl}=350\pc$ & 15 & $18.8\pm0.6$ & $18.9\pm0.4$ & $-0.089$ & 0.063\\
+MS $\pm1.5\sigma$ instead of $\pm2\sigma$ & 17 & $17.9\pm0.3$ & $17.8\pm0.3$ & $-0.093$ & 0.054\\
+$\sigplx$ 99th instead of 95th percentile & 0 & --- & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Results are in Table~\ref{tab:variants} and \fig{variants}.
+\begin{itemize}[leftmargin=*]
+\item \textbf{$A(z)$ is very robust:} its minimum is $-0.082$ to $-0.093$ and its maximum $+0.05$ to $+0.07$ in every variant.
+\item \textbf{$\zsun$ ranges from $17.4$ to $19.8\pc$} (rms $0.55\pc$).
+\item \textbf{A RUWE $<1.4$ cut moves $\zsun$ up by $1.4\pc$.} RUWE-based removal of binaries depends on the scanning law,
+and therefore differs between north and south. The baseline does not cut on RUWE, as in BB19.
+This variant shows that astrometric-quality cuts can bias $\zsun$ at the 1\,pc level.
+\item \textbf{The dust scale height} matters at the $\pm0.5$--$1\pc$ level.
+\item The 99th-percentile $\sigplx$ is dominated by binaries. With it, no colour bin is complete over $\ge0.3\kpc$ at $\plx/\sigplx>10$.
+\end{itemize}
+We therefore quote $\zsun=18.4\pm0.4\,(\mathrm{stat})\pm0.6\,(\mathrm{sys})\pc$.
+
+\section{Vertical velocities: repeating BB19}
+\label{sec:vel}
+
+\FloatBarrier
+\subsection{\texorpdfstring{Gaia RV sample in the $250\pc$ cylinder}{Gaia RV sample in the 250 pc cylinder}}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\textwidth]{\figdir/vz_cylinder_dr2_vs_dr4.png}
+\caption[]{\textbf{Median vertical velocity in the solar cylinder.} The sample is the 2{,}298{,}501 Gaia DR4 RV stars within
+$R<250\pc$ (red), compared with Gaia DR2 from BB19 (grey). Bins are BB19's: 25\,pc for $|Z|<0.5\kpc$, 100\,pc beyond.
+Velocities are relative to $W_\odot=7.25\kms$; errors are bootstrap errors.
+The bottom panel shows the number of stars per bin; the jump at $|Z|=0.5\kpc$ is the change in bin width.}
+\label{fig:vzcyl}
+\end{figure}
+
+Results are in \fig{vzcyl}.
+\begin{itemize}[leftmargin=*]
+\item Agreement with DR2 is good overall: $\chi^2=246$ for 50 bins. DR2 errors are $1.6\times$ larger (median).
+\item The main differences are at $Z\approx-0.3$ to $+0.05\kpc$. There DR2 had $\langle v_z\rangle\approx+0.3$--$0.5\kms$,
+while DR4 has $-0.2$ to $-0.6\kms$. This is most likely due to DR2 RV and astrometry systematics for bright stars.
+\item The dip to $\approx-2\kms$ at $|Z|\approx0.45\kpc$ on both sides, found in DR2, is confirmed.
+\end{itemize}
+
+\FloatBarrier
+\subsection{Bending and breathing; robustness}
+\label{sec:bendbreath}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{\figdir/vz_bend_breath_variants.png}
+\caption[]{\textbf{Vertical-velocity wave and its robustness to the sample definition.}
+Panels show, from left to right: median $v_z(z)$; the bending component $[v_z(z)+v_z(-z)]/2$; and the breathing component $[v_z(z)-v_z(-z)]/2$.
+\begin{itemize}[leftmargin=*]
+  \item Black line with grey band: baseline ($R<250\pc$) with bootstrap errors.
+  \item Coloured lines: subsamples with $\plx/\sigplx>10$, $\grvs<12$ or $\ge12$, $\bprp<1$ or $\ge1$, and a larger $R<500\pc$ cylinder.
+\end{itemize}
+All agree within their errors where they have enough stars. The large excursions of the $\grvs<12$ subsample beyond $|z|\approx0.6\kpc$ are noise.}
+\label{fig:bendbreath}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Bending and breathing velocities in the solar cylinder ($50\pc$ bins in $|z|$).}
+\label{tab:bb}
+\begin{tabular}{lccccccccc}
+\toprule
+$|z|$ (kpc) & 0.075 & 0.225 & 0.375 & 0.475 & 0.575 & 0.675 & 0.775 & 0.875 & 0.975\\
+\midrule
+bending ($\mathrm{km\,s^{-1}}$) & $-0.34$ & $-0.06$ & $-1.06$ & $-1.70$ & $-1.53$ & $-0.62$ & $-0.38$ & $-1.12$ & $-0.02$\\
+breathing ($\mathrm{km\,s^{-1}}$) & $+0.23$ & $+0.14$ & $+0.13$ & $+0.11$ & $+0.10$ & $+0.30$ & $+0.58$ & $+1.37$ & $+0.57$\\
+error ($\mathrm{km\,s^{-1}}$) & 0.03 & 0.06 & 0.08 & 0.12 & 0.15 & 0.17 & 0.24 & 0.28 & 0.38\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bending and breathing velocities are listed in Table~\ref{tab:bb} and shown in \fig{bendbreath} and the bottom panel of \fig{summary}.
+\begin{itemize}[leftmargin=*]
+\item The pattern does not depend on the parallax cut, on colour, on $\grvs$ or on the cylinder radius.
+\item The absolute bending level depends on $W_\odot$ (by $\pm0.3$--$0.5\kms$); its shape with $z$ does not.
+\item The bending minimum ($|z|\approx0.45$--$0.55\kpc$) coincides with the $A(z)$ minimum.
+\item The breathing maximum ($|z|\approx0.85\kpc$) lies beyond the $A(z)$ maximum.
+\end{itemize}
+
+\FloatBarrier
+\subsection{Spectroscopic surveys and the RV zero point}
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.46\textwidth}
+\includegraphics[width=\textwidth]{\figdir/vz_spectroscopic.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\textwidth}
+\includegraphics[width=\textwidth]{\figdir/rv_zeropoint.png}
+\end{minipage}
+\caption[]{\textbf{Independent RVs and the DR4 RV zero point.}
+\emph{Left:} median $v_z$ in 100\,pc bins for stars within $500\pc$ (in projection). From top to bottom, the RVs are from
+Gaia DR4 itself, APOGEE DR17, GALAH DR4 and SDSS-V/MWM DR19; all use DR4 astrometry. The spectroscopic samples reproduce
+the near-plane $\langle v_z\rangle\approx-0.1$ to $-0.6\kms$ and the dips to $-1.3$ to $-1.9\kms$ at $|z|\approx0.45$--$0.65\kpc$ on both sides.
+\emph{Right:} median RV(Gaia DR4) $-$ RV(survey) as a function of $\grvs$, in 0.5-mag bins.
+\begin{itemize}[leftmargin=*]
+  \item The three surveys agree with each other.
+  \item DR4 is $0.2$--$0.5\kms$ low at $\grvs<8.5$, within $\pm0.1\kms$ at 9--12, and $+0.1$--$0.2\kms$ high at 14--15.
+\end{itemize}}
+\label{fig:spec}
+\end{figure}
+
+\fig{spec} compares the ground-based RVs with Gaia.
+\begin{itemize}[leftmargin=*]
+\item APOGEE, GALAH and MWM RVs, combined with DR4 astrometry, give the same $\langle v_z\rangle(z)$ as the Gaia RVs, with errors of $0.2$--$0.5\kms$ per 100\,pc bin.
+\item The median RV(Gaia DR4) $-$ RV(survey) over all matched stars is $-0.07$ (APOGEE), $-0.00$ (GALAH) and $-0.05\kms$ (MWM).
+\item A zero-point offset $\delta$ enters $v_z$ as $\delta\sin b$, which is odd in $z$, so it can mimic breathing.
+For the brightest stars this effect is at most $\approx0.2\kms$.
+The near-plane breathing ($+0.2\kms$) is at that level; the $+1.1$--$1.4\kms$ breathing at $|z|\approx0.85\kpc$ is not.
+\end{itemize}
+
+\section{Extensions possible with DR4}
+\label{sec:ext5}
+
+\FloatBarrier
+\subsection{The local phase spiral}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{\figdir/phasespiral_local.png}
+\caption[]{\textbf{The vertical phase spiral within $500\pc$ of the Sun} (in projection; 6{,}619{,}929 DR4 RV stars).
+From left to right, the panels show:
+\begin{enumerate}[leftmargin=*]
+  \item $\log N$ in the $(z,v_z)$ plane;
+  \item density relative to its average on rings of constant $r=\sqrt{z^2+(v_z/60\kms\kpc^{-1})^2}$;
+  \item $\langle v_\phi\rangle$ minus its ring average;
+  \item $\langle v_R\rangle$ minus its ring average.
+\end{enumerate}
+Pixels are $20\pc\times1\kms$. The one-armed spiral is visible in all three residual maps.
+In the density panel, the large overdensities at $|v_z|\gtrsim30\kms$ near $z=0$ and the underdensity at large $|z|$
+come from the volume selection, a cylinder of finite height, rather than from the spiral.}
+\label{fig:pslocal}
+\end{figure}
+
+The local phase spiral is shown in \fig{pslocal}, which uses 6.6M RV stars within $500\pc$.
+\begin{itemize}[leftmargin=*]
+\item Residuals are taken with respect to ring averages of $r=\sqrt{z^2+(v_z/60\kms\kpc^{-1})^2}$.
+\item The one-armed spiral \citep{Antoja18} is visible in density, $\langle v_\phi\rangle$ and $\langle v_R\rangle$.
+\item The $\langle v_\phi\rangle$ residual amplitude is $\approx1.8\kms$, measured as the noise-subtracted rms over $0.15<r<0.7$.
+\item The outer wraps reach $|z|\approx1\kpc$ and $|v_z|\approx50\kms$.
+\end{itemize}
+
+\FloatBarrier
+\subsection{Radial and azimuthal dependence of the phase spiral}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{\figdir/phasespiral_vs_R.png}\\[6pt]
+\includegraphics[width=\textwidth]{\figdir/phasespiral_vs_phi.png}
+\caption[]{\textbf{The phase spiral across the disc.}
+\emph{Upper figure:} as a function of Galactocentric radius, in bins $0.5\kpc$ wide centred on $R=6.5$--$10.5\kpc$, with $|\phi|<5^\circ$.
+\emph{Lower figure:} as a function of azimuth, in bins $5^\circ$ wide centred on $\phi=-20^\circ$ to $+20^\circ$, with $|R-R_0|<0.25\kpc$; $\phi>0$ is ahead of the Sun.
+In each figure:
+\begin{itemize}[leftmargin=*]
+  \item the top row is $\langle v_\phi\rangle$ minus its ring average, with colour range $\pm3\kms$;
+  \item the bottom row is the density contrast relative to the ring average, with colour range $\pm0.15$;
+  \item the colour map is that of \fig{pslocal} (red positive).
+\end{itemize}
+The number of stars is given above each panel.
+\begin{itemize}[leftmargin=*]
+  \item In radius, the spiral in $\langle v_\phi\rangle$ is tightly wound at $R\lesssim8\kpc$ and becomes more open and stronger outwards.
+  \item In azimuth it is clear for $|\phi|\le10^\circ$.
+  \item Away from the Sun, the density maps are dominated by the selection of the RV sample: dust, and asymmetric coverage in $z$.
+\end{itemize}}
+\label{fig:psRphi}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{Noise-subtracted rms amplitude of the $\langle v_\phi\rangle$ phase-spiral residual over $0.15<r<0.7$, as a function of $R$ ($|\phi|<5^\circ$).
+$^*$At $R=6.5\kpc$ the residual is dominated by selection, not by a clear spiral.}
+\label{tab:spamp}
+\begin{tabular}{lccccccccc}
+\toprule
+$R$ (kpc) & 6.5 & 7.0 & 7.5 & 8.0 & 8.5 & 9.0 & 9.5 & 10.0 & 10.5\\
+\midrule
+$N$ (M) & 0.78 & 1.65 & 3.24 & 5.30 & 5.07 & 2.59 & 1.10 & 0.42 & 0.19\\
+amplitude ($\mathrm{km\,s^{-1}}$) & (5.0)$^*$ & 2.1 & 1.6 & 1.8 & 2.1 & 3.1 & 3.8 & 3.5 & 3.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{psRphi} and Table~\ref{tab:spamp} show how the spiral changes across the disc.
+\begin{itemize}[leftmargin=*]
+\item The spiral is tightly wound at $R\lesssim8\kpc$. From $R=8.5$ to $10\kpc$ it becomes progressively more open and stronger in $\langle v_\phi\rangle$.
+This is the radial trend expected if the winding is set by the vertical frequency.
+\item In azimuth the spiral is clear for $|\phi|\le10^\circ$. Beyond that, the RV sample at $d\gtrsim1.5\kpc$ near the plane is too incomplete.
+\item The density-contrast amplitudes are not reliable away from the Sun, because the selection of the RV sample imprints structure in $z$.
+Only the kinematic maps should be used quantitatively there.
+\end{itemize}
+
+\FloatBarrier
+\subsection{\texorpdfstring{$\langle v_z\rangle(z)$ as a function of $R$ and $\phi$; face-on maps}{<vz>(z) vs R and phi; face-on maps}}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{\figdir/vz_z_vs_R.png}\\[6pt]
+\includegraphics[width=\textwidth]{\figdir/vz_z_vs_phi.png}
+\caption[]{\textbf{Median vertical velocity as a function of height and position in the disc.}
+\emph{Upper figure:} as a function of $R$ ($|\phi|<5^\circ$; $0.25\kpc\times50\pc$ bins).
+\emph{Lower figure:} as a function of $\phi$ ($|R-R_0|<0.25\kpc$; $2.5^\circ\times50\pc$ bins).
+In each figure, the panels from left to right show:
+\begin{itemize}[leftmargin=*]
+  \item median $v_z$ ($\pm5\kms$);
+  \item the bending component ($\pm5\kms$);
+  \item the breathing component ($\pm3\kms$).
+\end{itemize}
+Dotted lines mark the Sun. Bins with fewer than 200 stars are blank.
+\begin{itemize}[leftmargin=*]
+  \item The solar-cylinder bending minimum at $|z|\approx0.45$--$0.6\kpc$ persists from $R\approx6.5$ to $9.5\kpc$.
+  \item Outside $R\approx9.5\kpc$ the positive warp signal takes over at all heights.
+  \item At $|z|\gtrsim0.7\kpc$ the breathing changes sign across $R_0$.
+  \item In azimuth, $v_z$ shows a smooth gradient of $\approx+0.06\kms\,\mathrm{deg}^{-1}$.
+\end{itemize}}
+\label{fig:vzRphi}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.85\textwidth]{\figdir/vz_faceon.png}
+\caption[]{\textbf{Face-on maps of the vertical velocity} within $3\kpc$ of the Sun (star), in $0.2\times0.2\kpc$ pixels.
+\emph{Left:} median $v_z$ of stars at $|z|<0.4\kpc$.
+Velocities are positive towards the outer disc ($X\lesssim-1.5\kpc$; the warp) and ahead of the Sun ($Y>0$), and negative behind and inside it.
+\emph{Right:} breathing component, $[v_z(0.1<z<0.6)-v_z(-0.6<z<-0.1)]/2$.
+It is small ($|\,\cdot\,|\lesssim0.5\kms$) and patchy, with a negative region at $Y\approx1.5$--$2.5\kpc$.}
+\label{fig:faceon}
+\end{figure}
+
+Figures~\ref{fig:vzRphi} and~\ref{fig:faceon} map $\langle v_z\rangle$ across the disc.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Near-plane bending velocity versus $R$} ($|z|<0.3\kpc$): $-1.2\kms$ at $R=6.1\kpc$, $-0.6$ at 6.9, $-0.2$ at 7.4,
+$-0.1$ at 8.1--8.6, $0.0$ at 8.9, $-0.3$ at 9.4--9.6, $+0.3$ at 9.9, $+1.0$ at 10.1, $+1.3$ at 10.4 and $+1.7\kms$ at 10.6--10.9\,kpc.
+The steep outer rise is the warp; the negative inner values continue the gradient.
+\item \textbf{Versus $\phi$} there is a smooth gradient of $\approx+0.06\kms\,\mathrm{deg}^{-1}$, from $-1.5\kms$ at $\phi=-21^\circ$ to $+0.8\kms$ at $+11^\circ$.
+A tilt of the adopted Galactic plane would have to be $\approx0.8^\circ$ to produce this, so the gradient is physical.
+It is qualitatively consistent with the Gaia DR3 vertical-velocity maps \citep{GDR3disc}.
+\item \textbf{In the $R$--$z$ plane}, the solar-cylinder bending wave persists from $R\approx6.5$ to $9.5\kpc$.
+The breathing pattern changes sign across $R_0$ at $|z|\gtrsim0.7\kpc$: positive inside, negative just outside.
+\end{itemize}
+
+\FloatBarrier
+\subsection{Number counts in off-centre cylinders}
+\label{sec:patches}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{\figdir/patches.png}
+\caption[]{\textbf{Number counts in $250\pc$ cylinders away from the Sun} (29 cylinders on a $0.25\kpc$ grid,
+using only stars at $|b|>15^\circ$).
+\emph{Left:} the local number-count mid-plane height relative to the solar cylinder, $z_{\odot,\mathrm{ref}}-z_{\odot,\mathrm{local}}$ in pc.
+It is fitted with the vertical profile shape of each colour bin fixed to its solar-cylinder fit. Negative values mean the local mid-plane lies lower.
+\emph{Middle:} $A(z)$ about the solar-cylinder mid-plane for cylinders along the Sun--Galactic-centre line ($Y=0$), with $X$ increasing towards the Galactic centre.
+\emph{Right:} the same along the direction of rotation ($X=0$).
+\begin{itemize}[leftmargin=*]
+  \item The positive lobe at $|z|\approx0.6\kpc$ grows strongly outwards (blue), from $-0.03$ to $+0.17$, but barely changes with $Y$.
+  \item The near-plane mid-plane offsets ($-10$ to $-19\pc$ towards the inner Galaxy) are degenerate with $A(z)$ at small $|z|$, which is excluded, and are possibly affected by dust.
+\end{itemize}}
+\label{fig:patches}
+\end{figure}
+
+\paragraph{Method.}
+\begin{itemize}[leftmargin=*]
+\item We place $250\pc$ cylinders on a grid of centres $(X_0,Y_0)$ with $0.25\kpc$ spacing, up to $0.75\kpc$ from the Sun (\fig{patches}).
+\item Only stars with $|b|>15^\circ$ are used, through $z_\mathrm{min}\ge(D+0.25\kpc)\tan15^\circ$, i.e.\ $0.07$--$0.27\kpc$.
+Because every sight line is then at $|b|>15^\circ$, the full DR4 total-extinction column is applied without a cap.
+\item An earlier version used $|b|>10^\circ$ and the capped column. It gave unphysical mid-plane offsets of $\sim100\pc$
+towards the anticentre (Taurus/Perseus), which shows how sensitive this analysis is to dust.
+\item Without the near-plane region, a five-parameter sech$^2$ fit is unconstrained. We therefore fix the shape
+$(H_1,f,H_2)$ of each colour bin to its solar-cylinder fit and fit only the normalisation and the offset.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering\small
+\caption[]{$A(z)$ about the solar-cylinder mid-plane ($\zsun=18.4\pc$), inverse-variance combined over colour bins.
+Errors are 0.004--0.011.}
+\label{tab:patches}
+\begin{tabular}{lccccccc}
+\toprule
+Cylinder centre (kpc) & $-0.75$ & $-0.50$ & $-0.25$ & 0 & $+0.25$ & $+0.50$ & $+0.75$\\
+\midrule
+$A(0.42\kpc)$ along $X$ ($Y=0$) & $-0.034$ & $-0.063$ & $-0.088$ & $-0.092$ & $-0.093$ & $-0.076$ & $-0.059$\\
+$A(0.63\kpc)$ along $X$ ($Y=0$) & $+0.170$ & $+0.127$ & $+0.100$ & $+0.062$ & $+0.036$ & $+0.019$ & $-0.027$\\
+\midrule
+$A(0.42\kpc)$ along $Y$ ($X=0$) & $-0.100$ & $-0.100$ & $-0.093$ & $-0.092$ & $-0.087$ & $-0.085$ & $-0.066$\\
+$A(0.63\kpc)$ along $Y$ ($X=0$) & $+0.053$ & $+0.049$ & $+0.059$ & $+0.062$ & $+0.063$ & $+0.045$ & $+0.045$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results} (Table~\ref{tab:patches}).
+\begin{itemize}[leftmargin=*]
+\item \textbf{The vertical density wave changes rapidly with Galactocentric radius.} Over $1.5\kpc$ in $R$, the positive lobe
+at $|z|\approx0.6\kpc$ goes from absent to $+0.17$.
+\item \textbf{It is nearly constant along the direction of rotation} over the same $1.5\kpc$.
+\item Both trends match expectations for a phase-mixing perturbation: its winding is set by $\nu(R)$, and it is stretched along the orbits.
+They also match the outward-strengthening $\langle v_\phi\rangle$ spiral.
+\item The \textbf{local mid-plane}, fitted with the shape fixed, is $-10$ to $-19\pc$ relative to the solar cylinder at
+$X=+0.5$ to $+0.75\kpc$, and within $\pm5\pc$ for $X\le0$. We do \emph{not} claim a measured corrugation from this, because:
+\begin{itemize}
+  \item the offset is degenerate with the changing $A(z)$ at $|z|\approx0.1$--$0.3\kpc$, where the plane itself is excluded;
+  \item the inner-Galaxy sight lines pass through the Ophiuchus/Aquila-rift dust at $b\approx+15$--$20^\circ$.
+\end{itemize}
+\item The dust caveat applies less to $A(z)$ at $|z|\gtrsim0.5\kpc$, where all sight lines are at $|b|\gtrsim30^\circ$.
+There the radial trend is smooth and monotonic.
+\end{itemize}
+
+\section{Caveats and suggested next steps}
+\label{sec:next}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Restore the $\sim$3M NSS parallaxes} from \code{nss_two_body_orbit} and \code{nss_acceleration_astro}, with
+their photometry from a second \code{gaia_source} pass, instead of weighting statistically.
+\item \textbf{Build a proper DR4 selection function}, using the scanning-law and on-board-detection products. This matters for the off-centre
+cylinders and for $G<7$ or $G>19$. The kink in the counts at $G\approx19$ should be understood first.
+\item \textbf{Replace the slab dust model with a 3D dust map} \citep[e.g.,][]{Edenhofer24} for the off-centre cylinders.
+\item \textbf{Define $\zsun$ less model-dependently.} It is degenerate with $A(z)$ at $|z|\lesssim0.25\kpc$. A joint fit of a smooth model
+plus a perturbation, or a direct symmetry-point estimate, would help.
+\item \textbf{Quantify the phase spiral}, for example by fitting a winding model to the $\langle v_\phi\rangle$ maps, and relate its winding versus $R$
+to the $A(z)$ and $\langle v_z\rangle(z)$ waves.
+\item \textbf{Re-check the DR4 RV zero point} once the DR4 RV validation is published, especially at $\grvs<8.5$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem[{Abdurro'uf} et~al.(2022)]{APOGEE17} Abdurro'uf, et al. 2022, ApJS, 259, 35 (SDSS DR17)
+\bibitem[{Antoja} et~al.(2018)]{Antoja18} Antoja, T., et al. 2018, Nature, 561, 360
+\bibitem[{Bennett} \& {Bovy}(2019)]{BB19} Bennett, M., \& Bovy, J. 2019, MNRAS, 482, 1417
+\bibitem[{Buder} et~al.(2025)]{GALAH4} Buder, S., et al. 2025, PASA, 42, e051 (GALAH DR4)
+\bibitem[{Edenhofer} et~al.(2024)]{Edenhofer24} Edenhofer, G., et al. 2024, A\&A, 685, A82
+\bibitem[{Gaia Collaboration} et~al.(2023)]{GDR3disc} Gaia Collaboration, Drimmel, R., et al. 2023, A\&A, 674, A37
+\bibitem[{Karim} \& {Mamajek}(2017)]{KM17} Karim, M. T., \& Mamajek, E. E. 2017, MNRAS, 465, 472
+\bibitem[{SDSS Collaboration}(2025)]{SDSS19} SDSS Collaboration 2025, SDSS Data Release 19
+\end{thebibliography}
+
+\end{document}

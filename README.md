@@ -4,7 +4,9 @@ Vertical waves in the solar neighbourhood with Gaia DR4: a repeat and extension 
 [Bennett & Bovy (2019, MNRAS 482, 1417; arXiv:1809.03507)](https://arxiv.org/abs/1809.03507)
 ([Gaia DR2 code](https://github.com/morganb-phys/VWaves-GaiaDR2)).
 
-**Report: [report/REPORT.md](report/REPORT.md)**
+**Report: [report/report.pdf](report/report.pdf)** (LaTeX source `report/report.tex`; build with
+`cd report && pdflatex report.tex && pdflatex report.tex`). A Markdown version is in
+[report/REPORT.md](report/REPORT.md).
 
 ## Layout
 
