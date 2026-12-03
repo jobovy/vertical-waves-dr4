@@ -1,0 +1,9 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+msNotes.bib
+ms.pdf
+paper_*.pdf
+__pycache__/

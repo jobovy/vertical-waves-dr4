@@ -1,0 +1,247 @@
+\section{Introduction}\label{sec:intro}
+
+The vertical distribution and vertical motions of stars near the Sun have long been used to measure the density of matter in the Galactic disk, from the first such analysis by \citet{Oort1932} to modern determinations of the surface density of the disk and of the local density of dark matter \citep[e.g.,][]{Bahcall1984,KuijkenGilmore1989,HolmbergFlynn2000,BovyTremaine2012,BovyRix2013}; \citet{deSalas2021} review the current state of these measurements. All of these determinations assume that the disk is in vertical equilibrium, such that the stellar density is symmetric around the mid-plane and the mean vertical velocity vanishes at all heights.
+
+It has become clear over the last decade that this assumption does not hold in detail. \citet{Widrow2012} found a north--south asymmetry in the number density of main-sequence stars in the Sloan Digital Sky Survey (SDSS), with a deficit in the north at $|z|\approx400\pc$ and an excess at $|z|\approx800\pc$, which \citet{YannyGardner2013} confirmed with a larger sample. Mean vertical velocities that vary with height and that differ between the north and the south were found in SDSS \citep{Widrow2012} and in RAVE \citep{Williams2013,Carrillo2018}. \gaia\ DR2 \citep{GaiaDR2} then revealed the vertical phase-space spiral \citep{Antoja2018} and large-scale bending of the disk in the mean vertical velocity \citep{GaiaKatz2018}, demonstrating that the local disk is perturbed. Such perturbations can be excited by the passage of a satellite galaxy \citep{Widrow2014,Laporte2019} and take the form of bending and breathing waves \citep{Widrow2014,DarlingWidrow2019}, whose phase mixing creates the spiral \citep{Antoja2018,BinneySchoenrich2018}. Ignoring them can bias dynamical measurements of the local density by tens of percent \citep{Banik2017}.
+
+\citet[][hereafter BB19]{BennettBovy2019} used \gaia\ DR2 to measure the north--south asymmetry in the vertical number counts and the mean vertical velocity of stars in a cylinder around the Sun. Because \gaia\ provides parallaxes for a sample of stars that is complete over large, well-defined volumes in both hemispheres, BB19 could measure the asymmetry from a few tens of parsecs to $2\kpc$ from the mid-plane, finding that it has the same wave-like shape for all main-sequence colors. BB19 also found that the mean vertical velocity has a north--south symmetric dip of $\approx2\kms$ at $|z|\approx0.5\kpc$, close to the main dip in the asymmetry, and they determined the Sun's height above the mid-plane while accounting for the asymmetry, obtaining $\zsun=20.8\pm0.3\pc$. These measurements have since been used to show that the passage of the Sagittarius dwarf galaxy alone cannot have caused the observed vertical perturbation \citep{BennettBovy2021,Bennett2022}. Later work with \gaia\ data has found that the phase spiral and the vertical asymmetries vary across the disk \citep{Khanna2019,Salomon2020,Antoja2023,Hunt2022,GaiaDrimmel2023}.
+
+\gaia\ DR4 is based on 66 months of observations, compared with the 22 months of DR2, and its parallaxes are therefore much more precise \citep{Hernandez2026}. It also contains radial velocities for many more and fainter stars. In this paper, we repeat the BB19 analysis with \gaia\ DR4, keeping the method the same while revisiting the selection of the sample, and we compare the results in detail with those of BB19. We leave extensions of the analysis that DR4 makes possible, such as its dependence on position in the disk, to future work. The analysis and this paper were carried out by an AI agent working for the author, as described in the Statement on the use of AI at the end of the paper, which also explains our use of ``we.''
+
+The remainder of this paper is organized as follows. In Section~\ref{sec:data}, we describe the \gaia\ DR4 and ground-based spectroscopic data. Section~\ref{sec:method} describes the selection of the samples and the analysis of the number counts and the vertical velocities. We present the results in Section~\ref{sec:results} and compare them with BB19 and other work in Section~\ref{sec:discussion}. Section~\ref{sec:conclusion} concludes.
+
+\section{Data}\label{sec:data}
+
+\subsection{\gaia\ DR4}\label{sec:gaia}
+
+\gaia\ DR4 \citep{GaiaMission2016,Hernandez2026,Fabricius2026} contains astrometry for more than two billion sources. Its main catalog, \texttt{gaia\_source}, contains the $2.0\times10^9$ sources that have high-quality astrometry and photometry; it is a subset of the $2.8\times10^9$ sources for which DR4 publishes astrometric or photometric results. We use \texttt{gaia\_source} for all of our samples, because that is the catalog with the quality filtering that most users will apply, and we quantify the effect of its incompleteness on our results in Section~\ref{sec:gaiasource}. From \texttt{gaia\_source} we select the $1.8\times10^8$ sources with $\plx/\sigplx>3$ that lie within $1.5\kpc$ of the Sun, or within $2.5\kpc$ of the Sun and $350\pc$ of it in projection onto the plane, keeping their positions, parallaxes, $G$ and $G_\mathrm{BP}-G_\mathrm{RP}$ photometry, and astrometric quality indicators. We correct the parallaxes for the zero-point offset using the \texttt{tentative\_parallax\_bias} column that DR4 provides \citep[see][for its DR3 equivalent]{Lindegren2021}. We also record, for the full \texttt{gaia\_source} catalog, the number of sources as a function of $G$ and position on the sky, in total and for those that have a parallax and a color, which we use to determine the completeness of the catalog.
+
+For the vertical velocities, we use the $8.4\times10^7$ sources in DR4 that have a radial velocity measured with \gaia's Radial Velocity Spectrometer \citep[see][for the radial velocities in DR3]{Katz2023}. We keep stars with $\plx/\sigplx>5$ and a renormalized unit weight error (RUWE) $<1.4$ and remove stars that are flagged as double-lined spectroscopic binaries.
+
+\subsection{Ground-based spectroscopic radial velocities}\label{sec:spec}
+
+To test the \gaia\ DR4 radial velocities, we use radial velocities from three ground-based spectroscopic surveys, as BB19 did with APOGEE and GALAH. These are APOGEE DR17 \citep{Majewski2017,Abdurrouf2022}, GALAH DR4 \citep{Buder2025}, and the APOGEE spectra of the Milky Way Mapper in SDSS-V DR19 \citep{SDSS2026}. For each survey, we keep stars with high signal-to-noise-ratio spectra, small radial-velocity uncertainties, and, where the survey provides this information, no sign of radial-velocity variability, and we match them to the DR4 radial-velocity sample by their \gaia\ source identifier. This gives $3.8\times10^5$, $4.8\times10^5$, and $5.9\times10^5$ matched stars, respectively, of which $1.3$--$1.9\times10^5$ lie within $500\pc$ of the Sun in projection onto the plane. We combine the ground-based radial velocities with the DR4 astrometry.
+
+\section{Method}\label{sec:method}
+
+\begin{deluxetable*}{lccc}
+\tablecaption{Comparison of the BB19 analysis of \gaia\ DR2 with ours of DR4.\label{tab:comparison}}
+\tablehead{\colhead{} & \colhead{BB19 (DR2)} & \colhead{BB19 selection (DR4)} & \colhead{This work (DR4)}}
+\startdata
+Magnitude range & $7<G<17$ & $7<G<17$ & $7<G<18.5$\\
+Parallax precision & $\plx/\sigplx>5$ & $\plx/\sigplx>5$ & $\plx/\sigplx>10$, ensured complete\\
+Parallax zero point & none & none & DR4 correction\\
+Extinction & none & none & dust layer, DR4 extinction map\\
+Sources without parallaxes & ignored & ignored & weights in $G$ and position\\
+Color range $\bprp$ & $0.7$--$2.1$ & $0.7$--$2.0$ & $0.7$--$2.3$\\
+Maximum $|z|$ (kpc) & $2$ & $2$ & $1.2$\\
+Stars in number counts & $1.8\times10^6$ & $1.4\times10^6$ & $2.2\times10^6$\\
+$\zsun$, $\sech^2$ (pc) & $20.3$ & $18.3\pm0.9$ & $18.3\pm0.3$\\
+$\zsun$, incl.\ $A(z)$ (pc) & $20.8\pm0.3$ & $19.1\pm0.8$ & $18.4\pm0.4\pm0.5$\\
+Minimum of $A(z)$ & $-0.10$ at $0.46\kpc$ & $-0.09$ at $0.42\kpc$ & $-0.09$ at $0.42\kpc$\\
+Stars with radial velocities within $250\pc$ & $8.6\times10^5$ & \nodata & $2.3\times10^6$\\
+Breathing velocity at $|z|\approx0.85\kpc$ & consistent with zero & \nodata & $\approx1\kms$\\
+\enddata
+\tablecomments{For our analysis, the second uncertainty in $\zsun$ is systematic. BB19 did not give an uncertainty for their mean $\zsun$ from the symmetric fits.}
+\end{deluxetable*}
+
+We follow the BB19 method throughout and only change the selection of the sample, where the larger depth and higher precision of DR4 allow us to do so, and correct for effects that BB19 ignored. Table~\ref{tab:comparison} summarizes the differences. To isolate the effect of the data from that of our choices, we also apply the BB19 selection to the DR4 data.
+
+We use heliocentric Cartesian coordinates $(X,Y,Z)$, with $Z$ pointing toward the North Galactic Pole, and the height above the mid-plane $z=Z+\zsun$. Distances are inverse parallaxes, which is accurate for the precise parallaxes in our samples. Vertical velocities $v_z$ are relative to the local standard of rest, for which we use the solar vertical motion $W_\odot=7.25\kms$ \citep{Schoenrich2010} that BB19 also used.
+
+\subsection{Main-sequence samples and their completeness}\label{sec:samples}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/cmd.pdf}
+\caption{Selection of the main-sequence samples. The top panel shows the dereddened color--absolute-magnitude diagram of stars within $250\pc$ with $\plx/\sigplx>10$, with the selection box for each color bin. The bottom panel shows the number of stars in each color bin that enter the number counts.\label{fig:cmd}}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/completeness.pdf}
+\caption{Completeness of the \gaia\ DR4 samples. The top panel shows the fraction of sources in \texttt{gaia\_source} at high northern and southern latitudes that have a parallax and that have a $G_\mathrm{BP}-G_\mathrm{RP}$ color, as a function of $G$; the gray band is the magnitude range that we use. The bottom panel shows the range of heights over which each color bin is complete, for the BB19 selection and for ours.\label{fig:completeness}}
+\end{figure}
+
+As in BB19, we measure the vertical number counts in a cylinder with a radius of $250\pc$ around the Sun, in narrow bins of main-sequence stars. We first correct the photometry for extinction, which BB19 ignored. We use a plane-parallel dust layer with a scale height of $120\pc$ that contains the Sun and normalize it in each direction to the total Galactic extinction in the DR4 total-extinction map \citep[see][for its DR3 version]{Delchambre2023}, such that a star at height $Z$ receives a fraction $1-\exp(-|Z|/120\pc)$ of the total extinction along its line of sight. At low latitudes, we cap the total extinction at that of the dust layer itself, using a local extinction density of $1\,\mathrm{mag\,kpc}^{-1}$. Because nearly all stars in our samples are at high latitude or nearby, the corrections are small, typically a few hundredths of a magnitude.
+
+We then define 0.1-mag-wide bins in dereddened color $\bprp$ and, in each bin, fit a Gaussian to the peak of the distribution of absolute magnitudes $M_G$ of stars within $250\pc$ with $\plx/\sigplx>10$, keeping stars within $2\sigma$ of the mean as in BB19. Figure~\ref{fig:cmd} shows the resulting selection boxes on the color--magnitude diagram. BB19 used bins from $\bprp=0.7$ to $2.1$; with DR4 we can extend these to $2.3$.
+
+Each color--magnitude bin is complete over a range of heights $z_\mathrm{min}<|Z|<z_\mathrm{max}$ that is set by the range of apparent magnitudes over which the catalog is complete and by the requirement on the parallax precision. Figure~\ref{fig:completeness} shows the completeness of DR4. At $|b|>30^\circ$, nearly all sources in \texttt{gaia\_source} have a color, but only $91$--$97\%$ of those with $G\lesssim16$ have a parallax. These sources are predominantly non-single stars, whose astrometric solutions DR4 publishes separately, and their fraction differs by about one percent between the northern and southern hemispheres. Because this difference would directly bias the asymmetry, we weight every star by the inverse of the fraction of \texttt{gaia\_source} entries with a parallax at its magnitude and position on the sky, in 0.5-mag bins in $G$ and on a HEALPix \citep{Gorski2005} grid with $\approx15^\circ$ pixels. The number counts of DR4 rise smoothly to $G\approx19$, where they show a small feature in all directions, and turn over at $G\approx21$. We therefore use stars with $7<G<18.5$; BB19 used $7<G<17$. We require $\plx/\sigplx>10$, where BB19 required $\plx/\sigplx>5$, and we ensure that this requirement does not limit the completeness by requiring that even a star at the faint end of each color--magnitude bin, at the edge of the cylinder and with $0.15\,\mathrm{mag}$ of extinction, would have $\plx/\sigplx>10$ for the 95th percentile of the parallax uncertainty at its magnitude. The minimum height $z_\mathrm{min}$ is where the brightest star in a bin becomes fainter than $G=7$, as in BB19. We only use color bins that are complete over at least $300\pc$. The bottom panel of Figure~\ref{fig:completeness} compares the resulting range of heights with that of the BB19 selection applied to DR4. Our selection reaches $1.2\kpc$ for the bluest bins, while the BB19 selection reaches $2\kpc$, the maximum height that BB19 imposed.
+
+The final sample contains $2.2\times10^6$ stars in 16 color bins. The BB19 selection applied to DR4 gives $1.4\times10^6$ stars in 13 color bins, compared with the $1.8\times10^6$ stars in 14 color bins of BB19.
+
+\subsection{Number counts and the Sun's height}\label{sec:counts}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/counts.pdf}
+\caption{Vertical number counts of main-sequence stars in the $250\pc$ cylinder around the Sun, for the color bins labeled by their blue edge in $\bprp$, offset vertically for clarity. Black curves are the best-fit two-component $\sech^2$ models. The bottom panels show the fractional residuals from these fits for all color bins, which display the vertical wave.\label{fig:counts}}
+\end{figure*}
+
+For each color bin, we bin the stars in $Z$, using bins of $25\pc$ for the bluest colors and down to $10\pc$ for the reddest colors, and fit the counts with the two-component model of BB19,
+\begin{equation}\label{eq:model}
+n(Z) = n_0\left[\sech^2\left(\frac{Z+\zsun}{2H_1}\right)+f\,\sech^2\left(\frac{Z+\zsun}{2H_2}\right)\right]\,,
+\end{equation}
+using a Poisson likelihood. The top panels of Figure~\ref{fig:counts} show the counts and the best-fit models. We determine the uncertainty in the parameters of each bin by Markov Chain Monte Carlo sampling with \texttt{emcee} \citep{ForemanMackey2013}. As in BB19, we combine the color bins by taking the median $\zsun$ and determine its uncertainty by bootstrap resampling of the color bins.
+
+Given $\zsun$, the north--south asymmetry is
+\begin{equation}\label{eq:asym}
+A(z) = \frac{n(z)-n(-z)}{n(z)+n(-z)}\,,
+\end{equation}
+which we compute for each color bin and combine into the median over color bins in bins of $|z|$, again with bootstrap uncertainties. The Poisson uncertainty of $A$ in a single bin with $n_+$ and $n_-$ stars at positive and negative $z$ is $\sigma_A^2 = 4n_+n_-/(n_++n_-)^3$. Because the density is not symmetric, fitting the symmetric model in Equation~\eqref{eq:model} gives a biased $\zsun$. Following BB19, we therefore fit the counts again with the model multiplied by $1+\mathrm{sgn}(z)\,A(|z|)$, where $A(|z|)$ is a spline through the combined asymmetry, which gives our final $\zsun$. We then recompute the asymmetry with this final value.
+
+\subsection{Vertical velocities}\label{sec:vel}
+
+As in BB19, we compute the median vertical velocity of all stars with a DR4 radial velocity within a cylinder with a radius of $250\pc$, in bins in $Z$ that are $25\pc$ wide within $0.5\kpc$ of the Sun and $100\pc$ wide further out, with bootstrap uncertainties. The $250\pc$ cylinder contains $2.3\times10^6$ stars with a DR4 radial velocity, 2.7 times as many as in DR2 ($8.6\times10^5$). To separate the bending and breathing modes, we also compute the median in $50\pc$ bins in $z$ that are symmetric around the mid-plane and form the bending velocity $[v_z(z)+v_z(-z)]/2$ and the breathing velocity $[v_z(z)-v_z(-z)]/2$ \citep{Widrow2014}. For the comparison with the ground-based surveys, which have fewer stars, we use a $500\pc$ cylinder and $100\pc$ bins.
+
+\section{Results}\label{sec:results}
+
+\subsection{The Sun's height above the mid-plane}\label{sec:zsun}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/zsun.pdf}
+\caption{The Sun's height above the mid-plane determined from each color bin, from symmetric $\sech^2$ fits (open symbols) and from fits that include the north--south asymmetry (filled symbols), for our selection and for the BB19 selection applied to DR4. The dashed line is our final value and the gray band is the DR2 value of BB19.\label{fig:zsun}}
+\end{figure}
+
+Figure~\ref{fig:zsun} shows $\zsun$ in each color bin. The pure two-component $\sech^2$ fits of Equation~\eqref{eq:model} give values that scatter by $\approx2\pc$ around their median, which is more than expected from their individual uncertainties of $\approx1\pc$; a few bins give values as low as $14$--$15\pc$. Including the asymmetry in the fit reduces this scatter, as it did in BB19. This is expected, because the asymmetry biases the symmetric fit by different amounts in color bins that cover different ranges of height. The median over the color bins is $\zsun=18.3\pm0.3\pc$ for the pure $\sech^2$ fits and $\zsun=18.4\pm0.4\pc$ when including the asymmetry. Applying the BB19 selection to the DR4 data gives $18.3\pm0.9\pc$ and $19.1\pm0.8\pc$, respectively.
+
+To assess the systematic uncertainty in $\zsun$, we repeat the analysis while changing one aspect of the selection or of the corrections at a time. Table~\ref{tab:variants} lists the results. All variants give $\zsun$ between $17.4$ and $19.8\pc$, with a root-mean-square difference from our fiducial value of $0.5\pc$. The largest changes come from the scale height of the dust layer, which changes the extinction correction for stars close to the plane, and from removing stars with RUWE $>1.4$. Because cuts on astrometric quality can remove different fractions of binary stars in the two hemispheres, where \gaia\ scanned the sky differently, we do not apply such a cut, as BB19 did not.
+
+\begin{deluxetable*}{lccccc}
+\tablecaption{The Sun's height and the extremes of the asymmetry for variations of the analysis.\label{tab:variants}}
+\tablehead{\colhead{Variant} & \colhead{Color bins} & \colhead{$\zsun$, $\sech^2$ (pc)} & \colhead{$\zsun$, incl.\ $A(z)$ (pc)} & \colhead{$\min A$} & \colhead{$\max A$}}
+\startdata
+Fiducial & 16 & $18.3\pm0.3$ & $18.4\pm0.4$ & $-0.091$ & $0.061$\\
+\hline
+$G<17.5$ & 14 & $18.2\pm0.7$ & $18.5\pm0.4$ & $-0.092$ & $0.067$\\
+$G<19.5$ & 17 & $18.2\pm0.3$ & $18.3\pm0.4$ & $-0.092$ & $0.062$\\
+No parallax-completeness weights & 16 & $18.7\pm0.5$ & $19.0\pm0.4$ & $-0.090$ & $0.062$\\
+$G>6$ & 16 & $18.3\pm0.4$ & $18.5\pm0.4$ & $-0.089$ & $0.059$\\
+$G>8$ & 16 & $18.4\pm0.3$ & $18.8\pm0.4$ & $-0.090$ & $0.062$\\
+$\plx/\sigplx>5$ & 16 & $18.4\pm0.9$ & $18.3\pm0.6$ & $-0.091$ & $0.062$\\
+$\plx/\sigplx>20$ & 15 & $18.8\pm1.2$ & $18.9\pm0.5$ & $-0.095$ & $0.035$\\
+RUWE $<1.4$ & 16 & $20.0\pm0.5$ & $19.8\pm0.4$ & $-0.097$ & $0.059$\\
+No extinction correction & 16 & $19.0\pm0.6$ & $18.8\pm0.7$ & $-0.091$ & $0.071$\\
+Dust scale height $80\pc$ & 16 & $17.8\pm0.4$ & $17.4\pm0.4$ & $-0.091$ & $0.057$\\
+Dust scale height $160\pc$ & 16 & $18.8\pm0.5$ & $18.3\pm0.4$ & $-0.092$ & $0.062$\\
+No parallax zero-point correction & 16 & $17.7\pm0.3$ & $18.2\pm0.4$ & $-0.093$ & $0.062$\\
+Cylinder radius $150\pc$ & 17 & $17.2\pm0.5$ & $18.0\pm0.5$ & $-0.093$ & $0.053$\\
+Cylinder radius $350\pc$ & 15 & $18.8\pm0.6$ & $18.9\pm0.4$ & $-0.094$ & $0.069$\\
+Main sequence $\pm1.5\sigma$ & 17 & $17.9\pm0.3$ & $17.8\pm0.3$ & $-0.100$ & $0.066$\\
+$|b|>10^\circ$ & 16 & $18.5\pm0.4$ & $18.4\pm0.4$ & $-0.091$ & $0.060$\\
+$|b|>15^\circ$ & 16 & $18.8\pm0.5$ & $18.9\pm0.5$ & $-0.088$ & $0.065$\\
+Weights for stars missing from \texttt{gaia\_source} & 16 & $18.3\pm0.3$ & $18.4\pm0.4$ & $-0.090$ & $0.062$\\
+\enddata
+\tablecomments{Each variant changes one aspect of the fiducial analysis. $\zsun$ is the median over color bins with its bootstrap uncertainty, from fits of the symmetric model of Equation~\eqref{eq:model} and from fits that include the asymmetry. The last two columns give the minimum of the asymmetry and its maximum at $0.5<|z|<0.8\kpc$.}
+\end{deluxetable*}
+
+We adopt
+\begin{equation}
+\zsun = 18.4\pm0.4\,(\mathrm{stat})\pm0.5\,(\mathrm{sys})\pc\,.
+\end{equation}
+
+\subsection{The number-count asymmetry}\label{sec:asymres}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/asym.pdf}
+\caption{North--south asymmetry in the vertical number counts. Large symbols are the median over color bins for our DR4 selection and for the BB19 selection applied to DR4, compared with the DR2 result of BB19. Small points are the individual color bins of our selection, colored as in Figure~\ref{fig:counts}.\label{fig:asym}}
+\end{figure*}
+
+\begin{deluxetable}{ccc}
+\tabletypesize{\small}
+\tablecaption{North--south asymmetry in the number counts.\label{tab:asym}}
+\tablehead{\colhead{$|z|$ (kpc)} & \colhead{$A$, this work} & \colhead{$A$, BB19 selection}}
+\startdata
+0.02 & $0.005\pm0.011$ & $0.026\pm0.014$\\
+0.06 & $0.012\pm0.003$ & $0.015\pm0.003$\\
+0.10 & $0.016\pm0.004$ & $0.022\pm0.004$\\
+0.14 & $0.035\pm0.004$ & $0.045\pm0.002$\\
+0.18 & $0.036\pm0.003$ & $0.042\pm0.004$\\
+0.22 & $0.034\pm0.004$ & $0.034\pm0.005$\\
+0.26 & $0.019\pm0.003$ & $0.022\pm0.007$\\
+0.30 & $-0.004\pm0.003$ & $0.002\pm0.004$\\
+0.34 & $-0.045\pm0.005$ & $-0.037\pm0.009$\\
+0.38 & $-0.078\pm0.006$ & $-0.075\pm0.007$\\
+0.42 & $-0.091\pm0.004$ & $-0.091\pm0.007$\\
+0.46 & $-0.089\pm0.005$ & $-0.088\pm0.008$\\
+0.50 & $-0.079\pm0.006$ & $-0.077\pm0.007$\\
+0.54 & $-0.033\pm0.008$ & $-0.051\pm0.006$\\
+0.58 & $0.031\pm0.006$ & $0.002\pm0.013$\\
+0.63 & $0.061\pm0.008$ & $0.042\pm0.008$\\
+0.69 & $0.055\pm0.005$ & $0.074\pm0.016$\\
+0.75 & $0.024\pm0.005$ & $0.054\pm0.006$\\
+0.81 & $0.003\pm0.012$ & $0.028\pm0.010$\\
+0.87 & $0.007\pm0.011$ & $0.010\pm0.012$\\
+0.93 & $0.013\pm0.007$ & $0.012\pm0.014$\\
+1.00 & $0.060\pm0.013$ & $0.024\pm0.012$\\
+1.08 & $-0.011\pm0.030$ & $0.046\pm0.021$\\
+1.16 & $-0.023\pm0.018$ & $0.010\pm0.015$\\
+1.24 & \nodata & $-0.020\pm0.021$\\
+1.34 & \nodata & $-0.015\pm0.022$\\
+1.46 & \nodata & $-0.061\pm0.029$\\
+1.58 & \nodata & $-0.058\pm0.020$\\
+1.70 & \nodata & $-0.080\pm0.028$\\
+1.82 & \nodata & $-0.019\pm0.022$\\
+1.94 & \nodata & $0.020\pm0.045$\\
+\enddata
+\tablecomments{Median asymmetry over color bins with its bootstrap uncertainty, in $40$--$120\pc$ bins in $|z|$ centered on the given values, for our selection and for the BB19 selection applied to DR4.}
+\end{deluxetable}
+
+Figure~\ref{fig:asym} shows the asymmetry $A(z)$ for every color bin and its median over color bins, for our selection and for the BB19 selection applied to DR4, together with the DR2 result of BB19. Table~\ref{tab:asym} gives the median asymmetry for our selection. The asymmetry is positive close to the plane, with a maximum of $\approx0.035$ at $|z|\approx0.15$--$0.2\kpc$, changes sign at $|z|\approx0.30\kpc$, reaches a minimum of $-0.09$ at $|z|\approx0.42$--$0.46\kpc$, and changes sign again at $|z|\approx0.57\kpc$ to reach a maximum of $0.06$ at $|z|\approx0.63\kpc$. Further out, it decreases to approximately zero at $|z|\approx0.85\kpc$ and increases again at $|z|\approx1\kpc$. Because the BB19 selection reaches $2\kpc$ for the bluest bins, the DR4 data with this selection also show the negative asymmetry of $\approx-0.06$ at $|z|\approx1.4$--$1.7\kpc$. The individual color bins follow the same pattern within their noise, such that the asymmetry is the same for main-sequence stars of all colors and therefore of all ages. The asymmetry hardly depends on the choices that we made in the selection. In all of the variants in Table~\ref{tab:variants}, the minimum asymmetry lies between $-0.09$ and $-0.10$, and in all but one the maximum at $|z|\approx0.6$--$0.7\kpc$ lies between $0.05$ and $0.07$.
+
+The bottom panels of Figure~\ref{fig:counts} show the residuals of the symmetric fits. These display the wave directly, as a coherent pattern that is common to all colors and that is antisymmetric around the mid-plane.
+
+\subsection{The mean vertical velocity}\label{sec:velres}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/velocity.pdf}
+\caption{Median vertical velocity of stars with \gaia\ radial velocities in the $250\pc$ cylinder. The top panel shows the median velocity above (north) and below (south) the plane as a function of $|z|$ for DR4 and DR2 (BB19). The bottom panel shows the bending and breathing velocities; the bands are the $1\sigma$ uncertainties for DR4.\label{fig:velocity}}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/spectro.pdf}
+\caption{Test of the DR4 radial velocities with ground-based spectroscopic surveys. The top panel shows the median vertical velocity in the $500\pc$ cylinder computed with radial velocities from \gaia\ DR4 (band) and from three spectroscopic surveys, all combined with DR4 astrometry. The bottom panel shows the median difference between the DR4 and survey radial velocities as a function of $\grvs$.\label{fig:spectro}}
+\end{figure}
+
+The top panel of Figure~\ref{fig:velocity} compares the median vertical velocity in the $250\pc$ cylinder in DR4 with that in DR2 from BB19, separately for the northern and southern hemispheres. The two agree over most of the range in height, although they differ by more than their uncertainties ($\chi^2=246$ for the 50 bins in common), with two thirds of this $\chi^2$ coming from the bins at $-0.3\kpc<Z<0.05\kpc$. DR4 confirms the dip of $\approx2\kms$ at $|z|\approx0.45\kpc$ that BB19 found in both hemispheres, and its uncertainties are typically 1.6 times smaller than those of DR2. In those bins, which lie within $\approx0.3\kpc$ of the plane in the south and close to the plane in the north, DR2 gave velocities of $+0.3$ to $+0.5\kms$, while DR4 gives $-0.2$ to $-0.6\kms$. Beyond $|z|\approx0.6\kpc$, the north and south differ, with the south having more negative velocities.
+
+The bottom panel of Figure~\ref{fig:velocity} shows the bending and breathing velocities. The bending velocity follows the median velocity in the top panel, with a minimum of $-1.7\kms$ at $|z|\approx0.45$--$0.55\kpc$, coincident with the minimum in the asymmetry. The breathing velocity is small, $\approx0.1$--$0.3\kms$, out to $|z|\approx0.65\kpc$, but it increases to $\approx1\kms$ at $|z|\approx0.8$--$0.9\kpc$, where it differs from zero at more than three times its uncertainty. This breathing signal is present in the subsamples of red stars, of blue stars, and of stars fainter than $\grvs=12$; the brighter stars are consistent with it within their larger uncertainties. It is also present in a larger cylinder with a radius of $500\pc$, where it is $0.85\pm0.15\kms$.
+
+The top panel of Figure~\ref{fig:spectro} shows the median vertical velocity in the $500\pc$ cylinder computed with the radial velocities from APOGEE, GALAH, and SDSS-V instead of those from \gaia. All three surveys reproduce the velocity profile that we obtain with the \gaia\ radial velocities, including the negative velocities close to the plane, within their larger uncertainties. The bottom panel of Figure~\ref{fig:spectro} shows the median difference between the radial velocities in DR4 and in each survey as a function of $\grvs$. The three surveys agree with each other and with DR4 to within $0.1\kms$ for $\grvs\approx9$--$12$, but the DR4 radial velocities are $0.2$--$0.5\kms$ lower than those of the surveys for $\grvs\lesssim8.5$. Because an offset $\delta$ in the radial velocity changes the vertical velocity by $\delta\sin b$, which has opposite signs above and below the plane, such an offset creates a spurious breathing signal. For the bright stars with the largest offset, this signal is at most $\approx0.2\kms$, much smaller than the breathing velocity at $|z|\approx0.85\kpc$.
+
+\subsection{Sources missing from \texttt{gaia\_source}}\label{sec:gaiasource}
+
+Our samples are drawn from \texttt{gaia\_source}, which excludes the sources in DR4 whose astrometry or photometry does not meet the quality criteria of the main catalog. To determine whether this exclusion biases our results, we have read all sources with $\plx>2\,\mathrm{mas}$ and $\plx/\sigplx>5$ from the table of astrometric solutions for all DR4 sources. Within the $250\pc$ cylinder, $5\%$ of the stars with $\plx/\sigplx>10$ are not in \texttt{gaia\_source}, but about half of these are duplicates of other sources. Of the remainder, which are mostly stars with poor astrometric fits (large RUWE), the majority lie at very low Galactic latitude, in the crowded fields toward the inner Galaxy, such that they are concentrated within $|Z|\lesssim10\pc$ of the Sun. At $|Z|>30\pc$, fewer than $0.3\%$ of the stars are missing from \texttt{gaia\_source}, with no significant difference between the north and the south. The missing stars could therefore affect the fits of the color bins that extend to within a few tens of parsecs of the plane, which are all but the bluest bins. However, restricting all color bins to $|b|>10^\circ$ ($|b|>15^\circ$), which removes all stars within $44\pc$ ($67\pc$) of the plane, gives $\zsun=18.4\pm0.4\pc$ ($18.9\pm0.5\pc$) and leaves the asymmetry unchanged.
+
+Weighting each star by the inverse of the fraction of stars in its direction that are in \texttt{gaia\_source} gives the same $\zsun$ and asymmetry as our fiducial analysis (Table~\ref{tab:variants}).
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Comparison with BB19}\label{sec:bb19}
+
+Table~\ref{tab:comparison} summarizes the differences between the analysis of BB19 and ours. The DR4 data confirm all of the main results of BB19. Applying the BB19 selection to DR4, the asymmetry agrees with that from DR2 within the uncertainties at all heights out to $2\kpc$ ($\chi^2=31$ for 30 points). It reproduces the minima at $|z|\approx0.4$, $0.9$, and $1.5\kpc$ and the maxima at $|z|\approx0.2$, $0.7$, and $1.1\kpc$ that BB19 identified (Figure~\ref{fig:asym}). With our selection, which uses a smaller range in height but corrects for the effects described in Section~\ref{sec:samples}, the asymmetry differs from that of DR2 by $0.017$ (root mean square) out to $1.2\kpc$, which is slightly more than expected from the uncertainties. Part of this difference is due to the different $\zsun$ about which the asymmetry is computed. Computing the DR4 asymmetry about the DR2 value of $\zsun$ increases it by $0.005$--$0.01$ at all heights, which brings it closer to the DR2 asymmetry, in particular close to the plane. The BB19 code computed the uncertainty in the asymmetry of each color bin with half of the variance $\sigma_A^2$ given in Section~\ref{sec:counts}. This only affects the uncertainties of the individual color bins, and not the bootstrap uncertainties of the combined asymmetry or $\zsun$.
+
+Our value of $\zsun=18.4\pm0.4\pm0.5\pc$ is $2.4\pc$ lower than the value of $20.8\pm0.3\pc$ from BB19. With the BB19 selection, DR4 gives $19.1\pm0.8\pc$, such that most of this difference is due to the data rather than to our different selection, although this difference between DR2 and DR4 with the same selection is only significant at the $2\sigma$ level. We cannot identify a single cause for it. The DR2 parallaxes have a larger zero-point offset, with variations of up to $0.04\,\mathrm{mas}$ over the sky \citep{Lindegren2018}, and the completeness of DR2 varied with \gaia's scanning law, either of which could shift $\zsun$ by about a parsec. Our variants in Table~\ref{tab:variants} show that choices in the analysis that are equally reasonable shift $\zsun$ by $\approx0.5\pc$; the uncertainty of $0.3\pc$ quoted by BB19, which is the bootstrap uncertainty over color bins, therefore underestimated the full uncertainty.
+
+The median vertical velocities in DR4 and DR2 agree over most of the range in height, including the north--south symmetric dip of $\approx2\kms$ at $|z|\approx0.45\kpc$, but the near-plane velocities differ by $\approx0.5$--$1\kms$ (Figure~\ref{fig:velocity}). The ground-based radial velocities combined with DR4 astrometry give the same near-plane velocities as the DR4 radial velocities do (Figure~\ref{fig:spectro}), and DR4 stars brighter than $\grvs=12$, which are similar to the stars with radial velocities in DR2, give the same near-plane velocities as the fainter stars. The difference is therefore most likely due to systematics in the DR2 radial velocities or astrometry. BB19 found that the breathing velocity is smaller than $1\kms$ and consistent with zero at all heights within $1\kpc$. Using the BB19 DR2 velocities, we find that the breathing velocity at $|z|\approx0.85\kpc$ is $0.3\pm0.7\kms$, consistent with both zero and the DR4 value of $\approx1\kms$. The breathing signal at this height is therefore a new result of DR4, made possible by its larger number of stars with radial velocities.
+
+\subsection{The Sun's height above the mid-plane}\label{sec:zsunlit}
+
+Measurements of $\zsun$ span a wide range. Star counts in SDSS gave $27\pm4\pc$ \citep{Chen2001} and $25\pm5\pc$ \citep{Juric2008}, the latter of which \citet{BlandHawthornGerhard2016} adopted as their recommended value. The near-infrared light distribution of the inner Galaxy gives $14\pm4\pc$ \citep{Binney1997}, and young pulsars give $13.4\pm4.4\pc$ \citep{Yao2017}. \citet{KarimMamajek2017} found $17\pm5\pc$ from the offset between Sgr~A$^*$ and the Galactic plane defined by young disk tracers, and $17\pm2\pc$ for the median of previous estimates. Our value lies in the middle of this range and agrees with the median determined by \citet{KarimMamajek2017}. Different tracers and methods measure the offset of the Sun from different planes, such as the mid-plane of the stars within a few hundred parsecs, the mid-plane of young objects, or the plane through Sgr~A$^*$, and these need not be the same in a disk that is perturbed. Within the solar neighborhood, \citet{Bovy2017} found that the Sun is in the mid-plane defined by A and F stars to within a parsec, but $\approx30\pc$ above the mid-plane of giants, using \gaia\ DR1 data that only extend to a few hundred parsecs from the plane. Our determination uses main-sequence stars of all colors that extend to $1.2\kpc$ and accounts for the asymmetry, which we have shown makes the values for different colors consistent with each other.
+
+\subsection{Implications for the origin of the perturbation}\label{sec:implications}
+
+The asymmetry and the mean vertical velocity of BB19 have been used to test models for the origin of the vertical perturbation, in particular the recent passage of the Sagittarius dwarf galaxy, which cannot by itself reproduce the observed wavelength and amplitude of the asymmetry \citep{BennettBovy2021,Bennett2022}. Because DR4 confirms the DR2 asymmetry and velocity dip, the conclusions of these tests remain valid. The breathing velocity of $\approx1\kms$ at $|z|\approx0.85\kpc$ provides a new constraint for such models. A breathing mode is accompanied by a density perturbation that is symmetric around the mid-plane, which the asymmetry is insensitive to, and it is expected when the perturber crosses the disk with a vertical velocity that is large compared with those of the disk stars \citep{Widrow2014}.
+
+\section{Conclusions}\label{sec:conclusion}
+
+We have repeated the analysis of the vertical number counts and mean vertical velocities of stars in the solar neighborhood of BB19 with \gaia\ DR4. Our selection of the main-sequence samples uses the higher precision and larger depth of DR4 to ensure that each sample is complete in a well-defined range of heights, and we correct for extinction, the parallax zero-point, and the sources without parallaxes in DR4, which BB19 did not need to or could not do with DR2. We have verified that the sources that are excluded from the main DR4 catalog do not affect our results.
+
+The north--south asymmetry in the number counts in DR4 is the same as that in DR2, with the same pattern of deficits and excesses out to $2\kpc$ from the mid-plane, and it is the same for main-sequence stars of all colors. It is robust to all of the changes to the analysis that we have tried. Accounting for the asymmetry, we find that the Sun lies $\zsun=18.4\pm0.4\,(\mathrm{stat})\pm0.5\,(\mathrm{sys})\pc$ above the local mid-plane, about $2\pc$ lower than the DR2 value of BB19. The median vertical velocity in DR4 confirms the north--south symmetric dip at $|z|\approx0.45\kpc$, gives somewhat more negative velocities close to the plane, which ground-based radial velocities confirm, and reveals a breathing mode of $\approx1\kms$ at $|z|\approx0.8$--$0.9\kpc$ that could not be detected in DR2.
+
+These measurements provide an updated and more precise picture of the vertical perturbation in the solar neighborhood that models of its origin need to reproduce. DR4 also makes it possible to measure how the asymmetry and the vertical velocities vary across the disk, which we will consider in future work.
